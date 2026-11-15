@@ -14,7 +14,7 @@ Add to `opencode.json`, preserving any existing plugin entries:
 ```json
 {
   "$schema": "https://opencode.ai/config.json",
-  "plugins": ["git+https://github.com/NeuralNomadsAI/opencode-anti-slop.git#v0.1.0"]
+  "plugins": ["git+https://github.com/NeuralNomadsAI/opencode-anti-slop.git#v0.1.1"]
 }
 ```
 
