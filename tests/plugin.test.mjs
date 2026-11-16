@@ -154,10 +154,41 @@ test("injects exactly once on first, tool-continuation and post-compaction reque
   assert.deepEqual(existing, before)
 })
 
+test("preserves rules when Claude snapshots instructions before or after the plugin", async () => {
+  const runtime = host()
+  await plugin.setup(runtime.ctx)
+  // OpenCode 2.3's built-in hook copies all but its first system part.
+  const snapshot = event => {
+    event.options.claudeCodeInstructions = event.system.slice(1).map(part => part.text).join("\n\n")
+  }
+  for (const order of ["before", "after"]) {
+    for (const present of [false, true]) {
+      const event = request("build", [
+        { type: "text", text: "OpenCode prompt" },
+        { type: "text", text: "Keep existing instructions" },
+        ...(present ? [{ type: "text", text: core }] : []),
+      ])
+      event.model.providerID = "claude-agent"
+      if (order === "before") snapshot(event)
+      await runtime.request(event)
+      if (order === "after") snapshot(event)
+      await runtime.request(event)
+      assert.equal(event.system.filter(part => part.text.includes(core)).length, 1)
+      assert.equal(event.options.claudeCodeInstructions.split(core).length - 1, 1)
+      assert.equal(event.options.claudeCodeInstructions, `Keep existing instructions\n\n${core}`)
+    }
+  }
+  const empty = request()
+  empty.options.claudeCodeInstructions = ""
+  await runtime.request(empty)
+  assert.equal(empty.options.claudeCodeInstructions, core)
+})
+
 test("leaves explore unchanged and adds no auxiliary request hooks", async () => {
   const runtime = host()
   await plugin.setup(runtime.ctx)
   const event = request("explore", [{ type: "text", text: "Existing context" }])
+  event.options.claudeCodeInstructions = "Existing context"
   const before = structuredClone(event)
   await runtime.request(event)
   assert.deepEqual(event, before)

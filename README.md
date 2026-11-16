@@ -14,7 +14,7 @@ Add to `opencode.json`, preserving any existing plugin entries:
 ```json
 {
   "$schema": "https://opencode.ai/config.json",
-  "plugins": ["git+https://github.com/NeuralNomadsAI/opencode-anti-slop.git#v0.1.1"]
+  "plugins": ["git+https://github.com/NeuralNomadsAI/opencode-anti-slop.git#main"]
 }
 ```
 
@@ -25,9 +25,14 @@ For a local checkout, use the absolute path to the cloned repository instead.
 
 | Entry | Action |
 | --- | --- |
-| `anti-slop` | Rules injected every response, except explore and auxiliary requests |
+| `anti-slop` | Rules injected once per main model request, including tool continuations; excludes `explore`, title, compaction and generate requests |
 | `/anti-slop-review [target]` | List cuts without editing; defaults to the current diff |
 | `/anti-slop-audit <scope>` | Explicit batch cleanup; keep changes only when checks pass |
+
+Rules use the outgoing `system` instructions. When OpenCode's Claude adapter
+has already copied them into `claudeCodeInstructions`, the plugin also completes
+that copy. This adapter-specific option is checked against OpenCode 2.3.0;
+session instructions and history stay unchanged.
 
 Disable from the Plugins page, or append `"-anti-slop"` after its source in
 `plugins`.

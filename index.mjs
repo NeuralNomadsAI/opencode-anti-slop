@@ -56,8 +56,14 @@ export default {
     })
     await ctx.session.hook("context", event => {
       if (event.agent === "explore") return
-      if (event.system.some(part => part.type === "text" && part.text.includes(core))) return
-      event.system.push({ type: "text", text: core })
+      if (!event.system.some(part => part.type === "text" && part.text.includes(core))) {
+        event.system.push({ type: "text", text: core })
+      }
+      // OpenCode's Claude adapter can snapshot system before external context hooks.
+      const instructions = event.options.claudeCodeInstructions
+      if (typeof instructions === "string" && !instructions.includes(core)) {
+        event.options.claudeCodeInstructions = instructions ? `${instructions}\n\n${core}` : core
+      }
     })
   },
 }
