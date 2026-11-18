@@ -7,11 +7,6 @@ CodeNomad's original wording is MIT licensed; see [LICENSE](LICENSE).
 Structure adapted from [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail),
 package `@dietrichgebert/ponytail` **4.13.0**, MIT.
 
-Inspected files: `skills/ponytail/SKILL.md`, `skills/ponytail-review/SKILL.md`,
-`skills/ponytail-audit/SKILL.md`, `.opencode/command/ponytail-review.md`,
-`.opencode/command/ponytail-audit.md`, `.opencode/plugins/ponytail.mjs`,
-`hooks/ponytail-instructions.js` and `LICENSE`.
-
 Reused structure: a ladder that stops at the first working rung, explicit
 exceptions, an output rule, review and audit entry points, and the main skill
 as the single injected source. The command executor follows the public V2

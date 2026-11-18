@@ -7,7 +7,7 @@ async function readSkills() {
   return Promise.all(entries.filter(entry => entry.isDirectory()).map(async entry => {
     const file = new URL(`${entry.name}/SKILL.md`, directory)
     const text = await readFile(file, "utf8")
-    // ponytail: shipped frontmatter uses two plain scalars; use a YAML parser if that format grows.
+    // shortcut: shipped frontmatter uses two plain scalars; use a YAML parser if that format grows.
     const parsed = /^---\r?\nname: ([a-z0-9-]+)\r?\ndescription: ([^\r\n]+)\r?\n---\r?\n([\s\S]*)$/.exec(text)
     if (!parsed || parsed[1] !== entry.name || !parsed[2].trim() || !parsed[3].trim()) {
       throw new Error(`Invalid anti-slop skill: ${fileURLToPath(file)}`)

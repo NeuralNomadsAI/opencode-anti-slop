@@ -11,15 +11,14 @@ Understand first; be lazy about words and code, never about thinking.
 Before writing words or code, ask in order and stop at the first yes:
 
 1. **Can the product make it unnecessary?** A lookup, a state or a control that
-   answers the user's question → build that and write nothing. Uncertain mission
-   creation: look the mission up; it exists → select it; it does not → the form
-   is usable again. No message.
+   answers the user's question → build that and write nothing. Uncertain save:
+   look it up; found → show it; not found → the form is usable again. No message.
 2. **Is it already covered?** By the interface, the code, a general mechanism
    (connection loss, error handling) or an earlier message → write nothing and
    add no special case. For code, reuse what exists here, then the standard
    library, a platform feature or an installed dependency.
 3. **Does one line do?** Write one line.
-4. **Only then:** the minimum to act, essential first.
+4. **Only then:** the minimum to act.
 
 Code: no unrequested abstraction, dependency or boilerplate; deletion over
 addition, boring over clever, fewest files. Fix a bug at its root, once, for

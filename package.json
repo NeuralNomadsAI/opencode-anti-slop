@@ -1,12 +1,12 @@
 {
   "name": "@neuralnomads/opencode-anti-slop",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "repository": {
     "type": "git",
     "url": "git+https://github.com/NeuralNomadsAI/opencode-anti-slop.git"
   },
-  "description": "Keep the essential: short output rules, review and checked batch cleanup for OpenCode V2.",
+  "description": "Keep the essential in words and code: injected rule, review and checked cleanup for OpenCode V2.",
   "type": "module",
   "license": "MIT",
   "exports": {

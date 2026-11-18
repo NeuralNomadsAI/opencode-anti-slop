@@ -18,9 +18,9 @@ For each batch:
 2. Apply the ladder to each item: delete before rewording.
    For UI text, before any rewording, answer in your report: (a) What question does
    this text settle for the user? (b) Can the code answer it itself? Search for the
-   identifier, state or data. For code, delete dead code, unrequested
-   abstractions and avoidable dependencies before rewriting anything.
-   (c) If the code already does it, delete the text. If the behavior is missing, write `proposed: <behavior>` with the code locations and leave the text unchanged. If the code cannot answer it, keep only what the user needs to act; a useful text still loses its internal mechanics.
+   identifier, state or data. (c) If the code already does it, delete the text. If the behavior is missing, write `proposed: <behavior>` with the code locations and leave the text unchanged. If the code cannot answer it, keep only what the user needs to act; a useful text still loses its internal mechanics.
+   For code, delete dead code, unrequested abstractions and avoidable
+   dependencies before rewriting anything.
    Preserve meaning, translations,
    licences and attributions. Update changed keys across locales and usages;
    update only the old-text assertions in tests.

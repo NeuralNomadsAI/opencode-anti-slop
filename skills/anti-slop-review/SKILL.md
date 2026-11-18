@@ -5,12 +5,12 @@ description: Review text, screens or diffs for unnecessary work. Use for shorten
 
 # Anti-slop review
 
-Read the whole target; default to the current diff. Inspect screen interactions.
+Read the whole target; default to the current diff. For UI, try the screen.
 Report findings without editing.
 
-- `behavior:` the product can make this text unnecessary; name the behavior.
+- `behavior:` the product can make this text unnecessary; name the behavior,
+  control or state.
 - `delete:` remove unnecessary words.
-- `ui:` name the control, state or label that carries it.
 - `lead:` move the essential first.
 - `shrink:` show the shorter equivalent.
 - `reuse:` existing code, the standard library or an installed dependency does it.
