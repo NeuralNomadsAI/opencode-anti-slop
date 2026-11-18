@@ -1,7 +1,8 @@
 # OpenCode anti-slop
 
-Keep the essential in replies, UI, comments and code; review verbosity or shorten
-existing work in checked batches.
+Keep the essential in replies, UI, comments and code; review verbosity and
+over-engineering, or shorten existing work in checked batches. It includes
+Ponytail's code rules: uninstall Ponytail to avoid two injected rules.
 
 ## Install
 

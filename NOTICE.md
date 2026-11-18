@@ -18,8 +18,13 @@ as the single injected source. The command executor follows the public V2
 registration and prompt-forwarding pattern. The ladder and wording address
 CodeNomad's requirements. The audit applies checked batches.
 
-This package is standalone. Ponytail's implementation, modes and persistence
-are outside its scope.
+Reworded code rules: reuse before the standard library and installed
+dependencies, no unrequested abstraction or dependency, root-cause fixes,
+one runnable check for non-trivial logic, marked deliberate shortcuts, and
+validation and data-loss handling kept.
+
+This package replaces Ponytail. Ponytail's implementation, modes, persistence
+and its debt, gain and help entry points are outside its scope.
 
 ### Ponytail licence
 

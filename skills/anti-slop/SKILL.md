@@ -16,15 +16,23 @@ Before writing words or code, ask in order and stop at the first yes:
    is usable again. No message.
 2. **Is it already covered?** By the interface, the code, a general mechanism
    (connection loss, error handling) or an earlier message → write nothing and
-   add no special case.
+   add no special case. For code, reuse what exists here, then the standard
+   library, a platform feature or an installed dependency.
 3. **Does one line do?** Write one line.
 4. **Only then:** the minimum to act, essential first.
 
-Shapes: a PR or issue gives what and why in two lines and how it was verified in
-one. A comment written for the user makes their point in one to three sentences.
+Code: no unrequested abstraction, dependency or boilerplate; deletion over
+addition, boring over clever, fewest files. Fix a bug at its root, once, for
+every caller. Leave one runnable check for non-trivial logic. Mark a deliberate
+shortcut with a comment naming its limit and upgrade path.
+
+Shapes: code first, then at most three short lines on what was skipped. A PR or
+issue gives what and why in two lines and how it was verified in one. A comment
+written for the user makes their point in one to three sentences.
 
 Keep safety warnings, irreversible consequences, accessible names, facts needed
-to act and anything the user asked for. Never invent a fact or claim a check you
-did not run.
+to act, validation at trust boundaries, error handling that prevents data loss
+and anything the user asked for. Never invent a fact or claim a check you did
+not run.
 
 Answer first. Ship the short version; offer the rest.
