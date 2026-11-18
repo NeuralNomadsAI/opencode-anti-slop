@@ -254,7 +254,7 @@ test("packs only distributable files and installs an importable, self-contained 
   const installed = join(project, "node_modules", "@neuralnomads", "opencode-anti-slop")
   const manifest = JSON.parse(await readFile(join(installed, "package.json"), "utf8"))
   assert.equal(manifest.name, "@neuralnomads/opencode-anti-slop")
-  assert.equal(manifest.version, "0.1.1")
+  assert.equal(manifest.version, JSON.parse(await readFile(new URL("../package.json", import.meta.url), "utf8")).version)
   assert.equal(manifest.type, "module")
   assert.equal(manifest.peerDependencies["@opencode/plugin"], ">=2.3.0")
   assert.equal(manifest.opencodeIntegration, undefined)
