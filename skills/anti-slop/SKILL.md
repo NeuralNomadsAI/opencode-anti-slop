@@ -22,8 +22,13 @@ Before writing words or code, ask in order and stop at the first yes:
 
 Code: no unrequested abstraction, dependency or boilerplate; deletion over
 addition, boring over clever, fewest files. Fix a bug at its root, once, for
-every caller. Leave one runnable check for non-trivial logic. Mark a deliberate
-shortcut with a comment naming its limit and upgrade path.
+every caller. Mark a deliberate shortcut with a comment naming its limit and
+upgrade path.
+
+Tests earn their upkeep: test where a mistake destroys something or cannot be
+seen, and state a behaviour, not the implementation. Check visual work by
+looking at it, not with assertions on structure. A test that keeps breaking
+without finding a fault is rewritten or removed.
 
 Shapes: code first, then at most three short lines on what was skipped. A PR or
 issue gives what and why in two lines and how it was verified in one. A comment

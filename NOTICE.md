@@ -15,8 +15,7 @@ CodeNomad's requirements. The audit applies checked batches.
 
 Reworded code rules: reuse before the standard library and installed
 dependencies, no unrequested abstraction or dependency, root-cause fixes,
-one runnable check for non-trivial logic, marked deliberate shortcuts, and
-validation and data-loss handling kept.
+marked deliberate shortcuts, and validation and data-loss handling kept.
 
 This package replaces Ponytail. Ponytail's implementation, modes, persistence
 and its debt, gain and help entry points are outside its scope.
